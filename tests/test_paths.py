@@ -31,6 +31,8 @@ class TestCrossPlatformPaths(unittest.TestCase):
             self.assertIsInstance(result, str)
             assert result is not None
             self.assertIn("Program Files", result)
+        elif platform.system() == "Darwin":
+            self.assertEqual(result, "/Applications")
         else:
-            # On non-Windows, should return None
+            # Elsewhere, should return None
             self.assertIsNone(result)
